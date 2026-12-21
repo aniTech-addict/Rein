@@ -21,6 +21,7 @@ import {
 	FolderOpen,
 	Gamepad,
 	MousePointer2,
+	Presentation,
 	SlidersHorizontal,
 } from "lucide-react"
 import { t } from "../utils/i18n"
@@ -148,6 +149,12 @@ function Navbar() {
 			label: t("nav", "gamepad"),
 			icon: Gamepad,
 			id: "nav-link-gamepad",
+		},
+		{
+			to: "/presentation",
+			label: t("nav", "presentation"),
+			icon: Presentation,
+			id: "nav-link-presentation",
 		},
 		{
 			to: "/settings",

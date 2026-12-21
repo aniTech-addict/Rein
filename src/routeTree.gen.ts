@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DebugRouteImport } from './routes/debug'
 import { Route as GamepadRouteImport } from './routes/gamepad'
+import { Route as PresentationRouteImport } from './routes/presentation'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TrackpadRouteImport } from './routes/trackpad'
 
@@ -30,6 +31,11 @@ const GamepadRoute = GamepadRouteImport.update({
   path: '/gamepad',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PresentationRoute = PresentationRouteImport.update({
+  id: '/presentation',
+  path: '/presentation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/debug': typeof DebugRoute
   '/gamepad': typeof GamepadRoute
+  '/presentation': typeof PresentationRoute
   '/settings': typeof SettingsRoute
   '/trackpad': typeof TrackpadRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/debug': typeof DebugRoute
   '/gamepad': typeof GamepadRoute
+  '/presentation': typeof PresentationRoute
   '/settings': typeof SettingsRoute
   '/trackpad': typeof TrackpadRoute
 }
@@ -60,21 +68,31 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/debug': typeof DebugRoute
   '/gamepad': typeof GamepadRoute
+  '/presentation': typeof PresentationRoute
   '/settings': typeof SettingsRoute
   '/trackpad': typeof TrackpadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/debug' | '/gamepad' | '/settings' | '/trackpad'
+  fullPaths:
+    '/' | '/debug' | '/gamepad' | '/presentation' | '/settings' | '/trackpad'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/debug' | '/gamepad' | '/settings' | '/trackpad'
-  id: '__root__' | '/' | '/debug' | '/gamepad' | '/settings' | '/trackpad'
+  to: '/' | '/debug' | '/gamepad' | '/presentation' | '/settings' | '/trackpad'
+  id:
+    | '__root__'
+    | '/'
+    | '/debug'
+    | '/gamepad'
+    | '/presentation'
+    | '/settings'
+    | '/trackpad'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DebugRoute: typeof DebugRoute
   GamepadRoute: typeof GamepadRoute
+  PresentationRoute: typeof PresentationRoute
   SettingsRoute: typeof SettingsRoute
   TrackpadRoute: typeof TrackpadRoute
 }
@@ -102,6 +120,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamepadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/presentation': {
+      id: '/presentation'
+      path: '/presentation'
+      fullPath: '/presentation'
+      preLoaderRoute: typeof PresentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -123,6 +148,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DebugRoute: DebugRoute,
   GamepadRoute: GamepadRoute,
+  PresentationRoute: PresentationRoute,
   SettingsRoute: SettingsRoute,
   TrackpadRoute: TrackpadRoute,
 }
