@@ -7,6 +7,7 @@ export const i18n = {
 		nav: {
 			trackpad: "Trackpad",
 			gamepad: "GamePad",
+			presentation: "Presentation",
 			settings: "Settings",
 			sendFile: "Send Files",
 			logoAlt: "Rein logo",
@@ -293,6 +294,20 @@ export const i18n = {
 			groupRecent: "Recent",
 			groupWeekAgo: "A week ago",
 			groupMonthPlus: "More than a month ago",
+		},
+		presentation: {
+			controllerLabel: "Presentation radial controller",
+			prevSlide: "Prev",
+			nextSlide: "Next",
+			unassignedSlot: "Unassigned slot",
+			centerKnob: "Cursor control knob",
+			cursorActive: "Cursor mode active",
+			edgeActive: "Edge glide active",
+			mediaPausedNote: "Screen mirror paused to save battery",
+			connecting: "Connecting to host...",
+			vibrationFeedback: "Vibration",
+			audioFeedback: "Sound",
+			toggleKeyboard: "Toggle keyboard",
 		},
 	},
 } as const
